@@ -1,0 +1,112 @@
+# Pre-commit hooks for naming convention validation
+# Install: pre-commit install
+
+ci:
+  autofix_prs: true
+  autoupdate_schedule: monthly
+
+repos:
+  # General hooks
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: ['--maxkb=1000']
+      - id: debug-statements
+        exclude: ^tests/
+      - id: check-ast
+      - id: check-case-conflict
+      - id: check-docstring-first
+
+  # Ruff (linting + formatting)
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.7.1
+    hooks:
+      - id: ruff
+        name: Ruff Linter (Naming + Style)
+        args: [--fix, --exit-non-zero-on-fix, --select=N,E,W,F,I,UP,B,C4]
+        files: ^src/.*\.py$
+      
+      - id: ruff-format
+        name: Ruff Formatter
+        files: ^src/.*\.py$
+
+  # Custom naming validator
+  - repo: local
+    hooks:
+      - id: naming-conventions
+        name: Naming Conventions Validator
+        entry: python scripts/validate_naming.py
+        language: system
+        files: ^src/.*\.py$
+        pass_filenames: true
+
+  # Pylint (additional static analysis)
+  - repo: local
+    hooks:
+      - id: pylint-naming
+        name: Pylint Naming Checks
+        entry: pylint
+        language: system
+        files: ^src/.*\.py$
+        args: ['--disable=all', '--enable=invalid-name,bad-classmethod-argument,bad-mcs-classmethod-argument,bad-mcs-method-argument']
+        pass_filenames: false
+
+  # mypy (type checking)
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.10.0
+    hooks:
+      - id: mypy
+        name: mypy Type Checking
+        additional_dependencies:
+          - pydantic>=2.0
+          - types-requests
+          - types-PyYAML
+        args: [--strict, --ignore-missing-imports]
+        files: ^src/.*\.py$
+
+  # Bandit (security scanning)
+  - repo: https://github.com/PyCQA/bandit
+    rev: 1.7.10
+    hooks:
+      - id: bandit
+        args: [-c, pyproject.toml, -r, .]
+        additional_dependencies: ['bandit[toml]']
+        pass_filenames: false
+        files: ^src/.*\.py$
+
+  # EditorConfig checker
+  - repo: https://github.com/editorconfig-checker/editorconfig-checker.python
+    rev: 3.0.3
+    hooks:
+      - id: editorconfig-checker
+        exclude_types: [markdown, yaml]
+
+  # Markdown linting
+  - repo: https://github.com/igorshubovych/markdownlint-cli
+    rev: v0.39.0
+    hooks:
+      - id: markdownlint
+        args: [--fix]
+        files: ^docs/.*\.md$
+
+  # YAMLLint
+  - repo: https://github.com/adrienverge/yamllint
+    rev: v1.35.1
+    hooks:
+      - id: yamllint
+        args: [--strict]
+        files: ^config/.*\.ya?ml$
+
+  # ShellCheck (for shell scripts)
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.10.0.1
+    hooks:
+      - id: shellcheck
+        files: ^scripts/.*\.sh$

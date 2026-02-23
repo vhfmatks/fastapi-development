@@ -1,0 +1,628 @@
+version: "1.0.0"
+last_updated: "2025-02-23"
+maintainer: "Development Team"
+contact: "dev-team@example.com"
+
+categories:
+  - name: "user_domain"
+    description: "User and account management terminology"
+    terms:
+      - word: "user_account"
+        abbreviation: null
+        description: "User account entity with login credentials and profile information"
+        synonyms: ["account", "profile"]
+        forbidden: ["usr", "uacc", "uaccnt", "usracc"]
+        context: "entity, variable, class"
+        examples:
+          - "user_account_id"
+          - "user_account_repository"
+          - "UserAccount"
+          - "UserAccountService"
+      
+      - word: "email_address"
+        abbreviation: null
+        description: "User's email address for communication and authentication"
+        synonyms: ["email", "mail"]
+        forbidden: ["eml", "mail_addr", "emailaddr"]
+        context: "entity, variable"
+        examples:
+          - "email_address"
+          - "user_email_address"
+          - "EmailAddress"
+      
+      - word: "username"
+        abbreviation: null
+        description: "Unique username for user login and identification"
+        synonyms: ["user_name"]
+        forbidden: ["uname", "usrnm", "usernm"]
+        context: "entity, variable"
+        examples:
+          - "username"
+          - "user_username"
+          - "Username"
+      
+      - word: "password_hash"
+        abbreviation: null
+        description: "Hashed password for secure storage"
+        synonyms: ["hash"]
+        forbidden: ["pwd_hash", "pass_hash", "password_hash"]
+        context: "entity, variable"
+        examples:
+          - "password_hash"
+          - "user_password_hash"
+      
+      - word: "date_of_birth"
+        abbreviation: null
+        description: "User's date of birth for age verification"
+        synonyms: ["birth_date", "birthdate"]
+        forbidden: ["dob"]
+        context: "entity, variable"
+        examples:
+          - "date_of_birth"
+          - "user_date_of_birth"
+      
+      - word: "registration_date"
+        abbreviation: null
+        description: "Date and time when user registered their account"
+        synonyms: ["signup_date", "created_at"]
+        forbidden: ["reg_date", "reg_dt"]
+        context: "entity, variable"
+        examples:
+          - "registration_date"
+          - "user_registration_date"
+  
+  - name: "order_domain"
+    description: "Order and e-commerce terminology"
+    terms:
+      - word: "order_item"
+        abbreviation: null
+        description: "Individual item within an order with quantity and price"
+        synonyms: ["item", "line_item"]
+        forbidden: ["itm", "lnitm", "orderitem"]
+        context: "entity, variable, class"
+        examples:
+          - "order_item_id"
+          - "order_item"
+          - "OrderItem"
+      
+      - word: "order_total_amount"
+        abbreviation: null
+        description: "Total amount of order including tax and shipping"
+        synonyms: ["total", "amount"]
+        forbidden: ["tot", "amt", "order_tot", "order_amt"]
+        context: "entity, variable"
+        examples:
+          - "order_total_amount"
+          - "subtotal_amount"
+          - "total_amount"
+      
+      - word: "shipping_address"
+        abbreviation: null
+        description: "Address for shipping the order"
+        synonyms: ["address", "ship_addr"]
+        forbidden: ["shp_addr", "shipaddr", "shipping_addr"]
+        context: "entity, variable"
+        examples:
+          - "shipping_address"
+          - "order_shipping_address"
+          - "ShippingAddress"
+      
+      - word: "billing_address"
+        abbreviation: null
+        description: "Address for billing the order"
+        synonyms: ["address", "bill_addr"]
+        forbidden: ["bill_addr", "billaddr", "billing_addr"]
+        context: "entity, variable"
+        examples:
+          - "billing_address"
+          - "order_billing_address"
+          - "BillingAddress"
+      
+      - word: "payment_method"
+        abbreviation: null
+        description: "Method used for payment (credit card, PayPal, etc.)"
+        synonyms: ["payment"]
+        forbidden: ["pmt_mthd", "pay_method"]
+        context: "entity, variable"
+        examples:
+          - "payment_method"
+          - "order_payment_method"
+          - "PaymentMethod"
+      
+      - word: "order_status"
+        abbreviation: null
+        description: "Current status of the order (pending, shipped, delivered)"
+        synonyms: ["status"]
+        forbidden: ["stat", "order_stat"]
+        context: "entity, variable"
+        examples:
+          - "order_status"
+          - "current_order_status"
+  
+  - name: "product_domain"
+    description: "Product and inventory terminology"
+    terms:
+      - word: "product_inventory"
+        abbreviation: null
+        description: "Product inventory information including quantity and location"
+        synonyms: ["inventory", "stock"]
+        forbidden: ["prod_inv", "stock"]
+        context: "entity, variable"
+        examples:
+          - "product_inventory"
+          - "product_inventory_count"
+      
+      - word: "product_category"
+        abbreviation: null
+        description: "Category that the product belongs to"
+        synonyms: ["category"]
+        forbidden: ["cat", "prod_cat"]
+        context: "entity, variable"
+        examples:
+          - "product_category"
+          - "product_category_name"
+      
+      - word: "product_description"
+        abbreviation: null
+        description: "Detailed description of the product"
+        synonyms: ["description"]
+        forbidden: ["desc", "prod_desc"]
+        context: "entity, variable"
+        examples:
+          - "product_description"
+          - "product_long_description"
+      
+      - word: "unit_price"
+        abbreviation: null
+        description: "Price per unit of the product"
+        synonyms: ["price"]
+        forbidden: ["unit_prc", "prc"]
+        context: "entity, variable"
+        examples:
+          - "unit_price"
+          - "product_unit_price"
+      
+      - word: "quantity_available"
+        abbreviation: null
+        description: "Quantity of product available for purchase"
+        synonyms: ["quantity", "available"]
+        forbidden: ["qty", "qty_avail"]
+        context: "entity, variable"
+        examples:
+          - "quantity_available"
+          - "product_quantity_available"
+  
+  - name: "authentication_domain"
+    description: "Authentication and authorization terminology"
+    terms:
+      - word: "access_token"
+        abbreviation: "token"
+        description: "JWT access token for API authentication"
+        synonyms: ["token", "jwt"]
+        forbidden: ["acc_tkn", "access_tkn"]
+        context: "variable, header, entity"
+        examples:
+          - "access_token"
+          - "jwt_access_token"
+          - "AccessToken"
+      
+      - word: "refresh_token"
+        abbreviation: "token"
+        description: "Refresh token for obtaining new access tokens"
+        synonyms: ["refresh", "token"]
+        forbidden: ["rfrsh_tkn", "refresh_tkn"]
+        context: "variable, header, entity"
+        examples:
+          - "refresh_token"
+          - "jwt_refresh_token"
+          - "RefreshToken"
+      
+      - word: "password_hash"
+        abbreviation: null
+        description: "Hashed password for secure storage"
+        synonyms: ["hash"]
+        forbidden: ["pwd_hash", "pass_hash"]
+        context: "entity, variable"
+        examples:
+          - "password_hash"
+          - "user_password_hash"
+      
+      - word: "login_attempt"
+        abbreviation: null
+        description: "Record of login attempt (successful or failed)"
+        synonyms: ["login"]
+        forbidden: ["login_attmpt", "log_in"]
+        context: "entity, variable"
+        examples:
+          - "login_attempt"
+          - "user_login_attempt"
+      
+      - word: "session_id"
+        abbreviation: null
+        description: "Unique identifier for user session"
+        synonyms: ["session"]
+        forbidden: ["sess_id", "sid"]
+        context: "entity, variable"
+        examples:
+          - "session_id"
+          - "user_session_id"
+
+abbreviations:
+  - abbreviation: "id"
+    full_word: "identifier"
+    allowed: true
+    context: "entity identifiers, database IDs"
+    usage_rules:
+      - "Use only when referring to identifiers"
+      - "Don't use for generic 'identity' concepts"
+      - "Always precede with entity name: user_id, order_id"
+    examples:
+      - "user_id"
+      - "order_id"
+      - "product_id"
+      - "session_id"
+  
+  - abbreviation: "url"
+    full_word: "uniform resource locator"
+    allowed: true
+    context: "web addresses and endpoints"
+    usage_rules:
+      - "Use only when referring to web URLs"
+      - "Don't abbreviate other address types"
+    examples:
+      - "api_url"
+      - "callback_url"
+      - "redirect_url"
+      - "endpoint_url"
+  
+  - abbreviation: "http"
+    full_word: "hypertext transfer protocol"
+    allowed: true
+    context: "HTTP methods and status codes"
+    usage_rules:
+      - "Use in class names: HTTPRequest, HTTPResponse"
+      - "Use in variable names when specific to HTTP"
+    examples:
+      - "http_method"
+      - "http_status_code"
+      - "http_headers"
+  
+  - abbreviation: "https"
+    full_word: "HTTP secure"
+    allowed: true
+    context: "HTTPS URLs and endpoints"
+    usage_rules:
+      - "Use only for HTTPS-specific contexts"
+    examples:
+      - "https_endpoint"
+      - "https_url"
+  
+  - abbreviation: "api"
+    full_word: "application programming interface"
+    allowed: true
+    context: "API endpoints, keys, and versions"
+    usage_rules:
+      - "Use when referring to APIs"
+      - "Use in class names: APIClient, APIResponse"
+    examples:
+      - "api_endpoint"
+      - "api_key"
+      - "api_version"
+      - "api_url"
+      - "api_client"
+  
+  - abbreviation: "db"
+    full_word: "database"
+    allowed: true
+    context: "database connections and sessions (local variables only)"
+    usage_rules:
+      - "Only use for short-lived local variables"
+      - "Don't use in class attributes or method parameters"
+      - "Prefer 'database' in public interfaces"
+    examples:
+      - "db_connection"
+      - "db_session"
+      - "db_cursor"
+  
+  - abbreviation: "sql"
+    full_word: "structured query language"
+    allowed: true
+    context: "SQL queries and statements"
+    usage_rules:
+      - "Use only when referring to SQL specifically"
+    examples:
+      - "sql_query"
+      - "sql_statement"
+      - "sql_script"
+  
+  - abbreviation: "jwt"
+    full_word: "JSON web token"
+    allowed: true
+    context: "JWT tokens and payloads"
+    usage_rules:
+      - "Use only when referring to JWT tokens specifically"
+    examples:
+      - "jwt_token"
+      - "jwt_payload"
+      - "jwt_secret"
+      - "jwt_expiry"
+  
+  - abbreviation: "uuid"
+    full_word: "universally unique identifier"
+    allowed: true
+    context: "UUID identifiers"
+    usage_rules:
+      - "Use only when referring to UUID values"
+    examples:
+      - "user_uuid"
+      - "order_uuid"
+      - "generate_uuid()"
+  
+  - abbreviation: "json"
+    full_word: "JavaScript object notation"
+    allowed: true
+    context: "JSON data and responses"
+    usage_rules:
+      - "Use when referring to JSON data structures"
+    examples:
+      - "json_response"
+      - "json_data"
+      - "json_payload"
+      - "parse_json()"
+  
+  - abbreviation: "dto"
+    full_word: "data transfer object"
+    allowed: true
+    context: "Data transfer objects in layered architecture"
+    usage_rules:
+      - "Use as suffix: UserAccountDTO"
+      - "Don't use as variable name alone"
+    examples:
+      - "user_account_dto"
+      - "order_create_dto"
+      - "product_response_dto"
+  
+  - abbreviation: "dao"
+    full_word: "data access object"
+    allowed: true
+    context: "Data access objects in repository pattern"
+    usage_rules:
+      - "Use as suffix: UserAccountDAO"
+    examples:
+      - "user_account_dao"
+      - "order_dao"
+  
+  - abbreviation: "vo"
+    full_word: "value object"
+    allowed: true
+    context: "Value objects in domain-driven design"
+    usage_rules:
+      - "Use as suffix: AddressVO"
+    examples:
+      - "address_vo"
+      - "money_vo"
+      - "email_address_vo"
+  
+  - abbreviation: "ui"
+    full_word: "user interface"
+    allowed: true
+    context: "UI-related code and components"
+    usage_rules:
+      - "Use when referring to user interface"
+    examples:
+      - "ui_component"
+      - "ui_event"
+      - "ui_state"
+  
+  - abbreviation: "ux"
+    full_word: "user experience"
+    allowed: true
+    context: "UX-related code and testing"
+    usage_rules:
+      - "Use when referring to user experience"
+    examples:
+      - "ux_design"
+      - "ux_test"
+      - "ux_flow"
+
+forbidden_abbreviations:
+  - abbreviation: "usr"
+    reason: "Too short, unclear"
+    alternative: "user"
+    severity: "error"
+  
+  - abbreviation: "pwd"
+    reason: "Security-sensitive word should be full"
+    alternative: "password"
+    severity: "error"
+  
+  - abbreviation: "msg"
+    reason: "Only allowed in logging contexts with explicit comment"
+    alternative: "message"
+    severity: "warning"
+    exception_context: "logging only"
+  
+  - abbreviation: "info"
+    reason: "Too generic, use specific term"
+    alternative: "information", "user_info", "order_info"
+    severity: "error"
+  
+  - abbreviation: "data"
+    reason: "Too generic, use specific term"
+    alternative: "user_data", "order_data", "payload"
+    severity: "error"
+  
+  - abbreviation: "desc"
+    reason: "Ambiguous abbreviation, use full word"
+    alternative: "description"
+    severity: "error"
+  
+  - abbreviation: "config"
+    reason: "Allowed only for local variables, not class attributes"
+    alternative: "configuration"
+    severity: "warning"
+    exception_context: "local variables only"
+  
+  - abbreviation: "conn"
+    reason: "Allowed only for database connections as local variable"
+    alternative: "connection"
+    severity: "warning"
+    exception_context: "database connection local variable"
+  
+  - abbreviation: "addr"
+    reason: "Use full word 'address' for clarity"
+    alternative: "address"
+    severity: "error"
+
+compound_words:
+  - word: "email_address"
+    combine: true
+    reason: "Single concept in user domain"
+    example: "email_address"
+    synonyms: ["email"]
+    context: "user domain"
+  
+  - word: "phone_number"
+    combine: true
+    reason: "Single concept in user domain"
+    example: "phone_number"
+    synonyms: ["phone"]
+    context: "user domain"
+  
+  - word: "date_of_birth"
+    combine: true
+    reason: "Single concept in user domain"
+    example: "date_of_birth"
+    synonyms: ["birth_date"]
+    context: "user domain"
+  
+  - word: "shipping_address"
+    combine: true
+    reason: "Single concept in order domain"
+    example: "shipping_address"
+    synonyms: ["address"]
+    context: "order domain"
+  
+  - word: "billing_address"
+    combine: true
+    reason: "Single concept in order domain"
+    example: "billing_address"
+    synonyms: ["address"]
+    context: "order domain"
+  
+  - word: "order_total_amount"
+    combine: true
+    reason: "Describes total order value"
+    example: "order_total_amount"
+    synonyms: ["total"]
+    context: "order domain"
+  
+  - word: "product_inventory"
+    combine: true
+    reason: "Single concept in product domain"
+    example: "product_inventory"
+    synonyms: ["inventory"]
+    context: "product domain"
+  
+  - word: "access_token"
+    combine: true
+    reason: "Single concept in authentication"
+    example: "access_token"
+    synonyms: ["token"]
+    context: "authentication domain"
+  
+  - word: "refresh_token"
+    combine: true
+    reason: "Single concept in authentication"
+    example: "refresh_token"
+    synonyms: ["token"]
+    context: "authentication domain"
+
+naming_patterns:
+  entity:
+    pattern: "{entity}_{attribute}"
+    examples:
+      - "user_account_id"
+      - "order_total_amount"
+      - "product_description"
+    notes: "Always include entity name in attributes"
+  
+  dto:
+    pattern: "{entity}_{action}_dto"
+    examples:
+      - "user_account_create_dto"
+      - "order_update_dto"
+      - "product_response_dto"
+    actions: ["create", "update", "response", "request"]
+    notes: "Always specify action (create/update/response/request)"
+  
+  schema:
+    pattern: "{entity}_{action}_schema"
+    examples:
+      - "user_account_create_schema"
+      - "order_update_schema"
+      - "product_response_schema"
+    actions: ["create", "update", "response", "request"]
+    notes: "Always specify action (create/update/response/request)"
+  
+  service:
+    pattern: "{entity}_service"
+    examples:
+      - "user_account_service"
+      - "order_service"
+      - "product_service"
+    notes: "Service classes handle business logic"
+  
+  repository:
+    pattern: "{entity}_repository"
+    examples:
+      - "user_account_repository"
+      - "order_repository"
+      - "product_repository"
+    notes: "Repository classes handle data access"
+  
+  constant:
+    pattern: "SCREAMING_SNAKE_CASE"
+    examples:
+      - "MAX_RETRY_COUNT"
+      - "DATABASE_CONNECTION_POOL_SIZE"
+      - "DEFAULT_PAGE_SIZE"
+    notes: "Use descriptive names for constants"
+  
+  boolean:
+    pattern: "is_{condition} or has_{feature} or should_{action} or can_{action}"
+    examples:
+      - "is_active"
+      - "has_permission"
+      - "should_retry"
+      - "can_delete"
+    notes: "Prefix boolean flags with is/has/should/can"
+
+version_history:
+  - version: "1.0.0"
+    date: "2025-02-23"
+    author: "Development Team"
+    changes:
+      - "Initial release"
+      - "Added user domain terminology"
+      - "Added order domain terminology"
+      - "Added product domain terminology"
+      - "Added authentication domain terminology"
+      - "Defined approved abbreviations"
+      - "Defined forbidden abbreviations"
+      - "Added compound word rules"
+      - "Added naming patterns"
+
+review_schedule:
+  frequency: "quarterly"
+  next_review: "2025-05-23"
+  reviewers:
+    - "Development Team"
+    - "Product Manager"
+    - "DevOps Engineer"
+  review_items:
+    - "New domain terms"
+    - "Abbreviation additions/removals"
+    - "Compound word updates"
+    - "Pattern revisions"
+    - "Tool configuration updates"
